@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
-import { analysisResultMetadata, type AnalysisResult } from 'ipfx-browser'
+import { analysisResultMetadata, type AnalysisResult } from '../packages/ipfx-browser/src/index.ts'
 import { analysisWheelFilename } from '../packages/ipfx-browser/src/wheel.ts'
 
 function progress(message: string) {

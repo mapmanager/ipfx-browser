@@ -52,12 +52,12 @@ The demo plots regularly sampled voltage and current with MapManager Signal
 Viewer. It uses the existing voltage plot for irregular timestamps. The viewer
 is currently a local package dependency. Use the checkout layout below and
 build the viewer before installing or building the demo. The demo lockfile
-resolves the viewer at `../../cs_project/mapmanager-web-components` relative
-to the `browser/` directory. In this example, `ipfx-browser/` and
-`cs_project/` share a parent directory:
+resolves the viewer at `../../mapmanager-web-components` relative
+to the `browser/` directory. Place `ipfx-browser/` (or `ipfx/`) and
+`mapmanager-web-components/` side by side.
 
 ```zsh
-cd /path/to/cs_project/mapmanager-web-components
+cd /path/to/mapmanager-web-components
 npm ci
 npm run build:lib -w @mapmanager/signal-viewer
 cd /path/to/ipfx-browser/browser

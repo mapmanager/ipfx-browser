@@ -2,7 +2,7 @@
   "compilerOptions": {
     "target":"ES2022","lib":["ES2022","DOM","WebWorker"],"module":"ESNext",
     "moduleResolution":"Bundler","strict":true,"resolveJsonModule":true,"skipLibCheck":true,
-    "noEmit":true,"types":["vite/client"],"allowImportingTsExtensions":true
+    "customConditions":["ipfx-source"],"noEmit":true,"types":["vite/client"],"allowImportingTsExtensions":true
   },
   "include":["apps/demo/src/**/*","packages/*/src/**/*"]
 }

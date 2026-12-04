@@ -15,7 +15,7 @@
     "test:browser": "npm run build && playwright test"
   },
   "dependencies": {
-    "@mapmanager/signal-viewer": "file:../../cs_project/mapmanager-web-components/packages/signal-viewer",
+    "@mapmanager/signal-viewer": "file:../../mapmanager-web-components/packages/signal-viewer",
     "h5wasm": "0.10.3",
     "vue": "3.5.41"
   },

@@ -27,7 +27,7 @@ jobs:
         with:
           repository: mapmanager/mapmanager-web-components
           ref: aa3c35cfbb1f361ffe598658286a0f00e82bc645
-          path: cs_project/mapmanager-web-components
+          path: mapmanager-web-components
 
       - name: Set up Node.js
         uses: actions/setup-node@v6
@@ -35,7 +35,7 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: |
-            cs_project/mapmanager-web-components/package-lock.json
+            mapmanager-web-components/package-lock.json
             ipfx-browser/browser/package-lock.json
 
       - name: Set up Python
@@ -44,7 +44,7 @@ jobs:
           python-version: '3.12'
 
       - name: Build Signal Viewer
-        working-directory: cs_project/mapmanager-web-components
+        working-directory: mapmanager-web-components
         run: |
           npm ci
           npm run build:lib -w @mapmanager/signal-viewer

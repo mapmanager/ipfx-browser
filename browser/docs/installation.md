@@ -9,8 +9,7 @@ browser.
 
 ## Build the package and wheel
 
-Run from the IPFX checkout. These commands build the library artifacts
-without setting up the Vue demo or Signal Viewer.
+Run from the IPFX checkout after installing the browser workspace dependencies. The package build does not build the Vue demo or Signal Viewer.
 
 ```sh
 cd /path/to/ipfx/browser
@@ -32,25 +31,22 @@ mkdir -p public
 cp /path/to/ipfx/browser/apps/demo/public/ipfx_analysis-2.1.2+browser.1-py3-none-any.whl public/
 ```
 
-For local development, you can instead install the package directory with
-`npm install /path/to/ipfx/browser/packages/ipfx-browser`. Use the tarball
-for an install independent of another checkout. Keep the tarball accessible
-to anyone who installs from the consumer's lockfile. The package is currently
-distributed locally. There is no registry install step.
+The tarball contains compiled JavaScript, TypeScript declarations, and a
+bundled module worker. It has no Vue or Signal Viewer dependency. The
+[quickstart](quickstart.md) builds the wheel URL from Vite's `BASE_URL`
+for deployment under a subpath.
 
-Configure the consumer's Vite workers to emit ES modules. Merge this into
-the existing configuration:
+To verify the release from an isolated Vite consumer, run this from
+`browser/` and open the URL printed by the script:
 
-```ts
-export default defineConfig({
-  worker: { format: 'es' },
-})
+```sh
+sh tests/consumer/verify.sh
 ```
 
-The package exports TypeScript source and constructs a module worker with
-`new Worker(new URL(..., import.meta.url))`. The tested integration shape is
-a Vite browser app. The [quickstart](quickstart.md) builds the wheel URL
-from `BASE_URL` so it also works under a deployment subpath.
+The consumer installs the tarball, type-checks and builds its production
+assets, and runs `analyzeBatch()` and `summarizeBatch()` when opened.
+It uses vanilla TypeScript and requires registry access to install dependencies
+and browser access to the Pyodide CDN for analysis.
 
 Deploy the wheel along with the rest of the static site. Use
 `analysisWheelFilename` from the installed package when constructing its URL.

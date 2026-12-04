@@ -6,6 +6,6 @@ export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
   base: './',
   plugins: [vue()],
-  resolve: { dedupe: ['vue'] },
+  resolve: { dedupe: ['vue'], conditions: ['ipfx-source', 'module', 'browser', 'development|production'] },
   worker: { format: 'es' },
 })

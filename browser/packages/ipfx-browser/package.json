@@ -1,8 +1,23 @@
 {
-  "name":"ipfx-browser",
-  "version":"0.1.0",
-  "type":"module",
-  "private":true,
-  "exports":"./src/index.ts",
-  "dependencies":{"pyodide":"0.28.3","zod":"3.25.76"}
+  "name": "ipfx-browser",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "ipfx-source": "./src/index.ts",
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "pyodide": "0.28.3",
+    "zod": "3.25.76"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build --config vite.config.ts && tsc -p tsconfig.build.json && node -e \"require('node:fs').copyFileSync('../../../LICENSE', 'dist/LICENSE')\"",
+    "prepack": "npm run build"
+  }
 }
