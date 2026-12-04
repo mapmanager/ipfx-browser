@@ -1,8 +1,6 @@
 import logging
 import re
 
-from ipfx.dataset.ephys_data_set import EphysDataSet
-
 
 def override_auto_sweep_states(manual_sweep_states,sweep_states):
 
@@ -113,6 +111,8 @@ def count_sweep_states(sweep_states):
 
 
 def modify_sweep_info_keys(sweep_list):
+    from ipfx.dataset.ephys_data_set import EphysDataSet
+
     return [{EphysDataSet.SWEEP_NUMBER: s['sweep_number'],
              EphysDataSet.STIMULUS_UNITS: s['stimulus_units'],
              EphysDataSet.STIMULUS_AMPLITUDE: s['stimulus_absolute_amplitude'],

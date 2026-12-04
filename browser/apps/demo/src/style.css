@@ -1,0 +1,21 @@
+:root { font: 16px/1.55 system-ui, sans-serif; color: #162b2b; background: #f2f6f5; }
+body { margin: 0; }
+main { max-width: 72rem; margin: auto; padding: 2rem 1rem 4rem; }
+h1 { font-size: clamp(1.8rem, 5vw, 3rem); margin: 0; line-height: 1.1; }
+header p { margin: .6rem 0 1.6rem; }
+section { padding: 1.25rem; margin: 1rem 0; background: white; border: 1px solid #cddad6; border-radius: .65rem; }
+label { display: grid; gap: .3rem; margin-bottom: .6rem; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .6rem 1rem; }
+input, select, textarea, button { box-sizing: border-box; max-width: 100%; font: inherit; padding: .4rem .6rem; }
+button { background: #126760; color: white; border: 0; border-radius: .3rem; cursor: pointer; }
+button:disabled { opacity: .65; cursor: wait; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+details { margin: .7rem 0; }
+summary { cursor: pointer; font-weight: 650; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .7rem; background: #f2f6f5; }
+.error { color: #97291e; white-space: pre-wrap; }
+svg { display: block; width: 100%; }
+.table-scroll { overflow: auto; max-height: 24rem; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: .3rem .6rem; border-bottom: 1px solid #dedede; text-align: left; white-space: nowrap; }
+th { position: sticky; top: 0; background: #f2f6f5; }

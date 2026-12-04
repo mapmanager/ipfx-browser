@@ -1,0 +1,28 @@
+{
+  "name": "ipfx-browser-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "wheel": "python3 python/build_wheel.py",
+    "dev": "npm run wheel && vite --config apps/demo/vite.config.ts",
+    "check": "vue-tsc --noEmit",
+    "build": "npm run wheel && vite build --config apps/demo/vite.config.ts",
+    "preview": "vite preview --config apps/demo/vite.config.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "test:browser": "npm run build && playwright test"
+  },
+  "dependencies": {
+    "h5wasm": "0.10.3",
+    "vue": "3.5.41"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.8",
+    "typescript": "5.9.3",
+    "vite": "7.3.6",
+    "vue-tsc": "3.3.11",
+    "@playwright/test": "1.62.1"
+  }
+}

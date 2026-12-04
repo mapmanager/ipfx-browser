@@ -1,8 +1,8 @@
 import os
 import json
 import logging
+from importlib.resources import files
 import numpy as np
-import ipfx.qc_features as qcf
 import ipfx.sweep_props as sp
 
 DEFAULT_QC_CRITERIA_FILE = os.path.join(os.path.dirname(__file__), 'defaults/qc_criteria.json')
@@ -10,7 +10,7 @@ DEFAULT_QC_CRITERIA_FILE = os.path.join(os.path.dirname(__file__), 'defaults/qc_
 
 def load_default_qc_criteria():
     logging.debug("loading default qc criteria file: %s", DEFAULT_QC_CRITERIA_FILE)
-    with open(DEFAULT_QC_CRITERIA_FILE,"r") as f:
+    with files("ipfx").joinpath("defaults", "qc_criteria.json").open(encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -148,7 +148,7 @@ def qc_current_clamp_sweep(sweep, is_ramp, qc_criteria=None):
 
     """
     if qc_criteria is None:
-        qc_criteria = qcf.load_default_qc_criteria()
+        qc_criteria = load_default_qc_criteria()
 
     # keep track of failures
     fail_tags = []

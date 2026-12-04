@@ -1,0 +1,6 @@
+node_modules/
+dist/
+apps/demo/public/*.whl
+__pycache__/
+test-results/
+playwright-report/
