@@ -1,6 +1,6 @@
 # First integration: detect spikes in a selected sweep
 
-Start here for a SanPy frontend that already loads time and voltage samples.
+Start here for a browser application that already loads time and voltage samples.
 [Install the package and wheel](installation.md) before adding the caller code.
 
 The host owns file loading, unit conversion, sweep selection, and plot
@@ -42,7 +42,7 @@ Create one session per owning view and reuse it across sweep selections.
 Catch and display validation or analysis errors in the caller. Dispose the
 session when the owning view is destroyed.
 
-## Suggested first SanPy toolbar
+## Detection controls
 
 Show editable **dV/dt cutoff (V/s)**, **minimum height (mV)**, **minimum peak
 (mV)**, and **threshold-to-peak limit (s)**. Offer detection filter modes

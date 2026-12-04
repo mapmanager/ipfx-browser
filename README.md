@@ -1,5 +1,15 @@
-Welcome to Intrinsic Physiology Feature Extractor (IPFX)
-==========================================
+# IPFX Browser
+
+Run Allen Institute IPFX current-clamp analysis in the browser with Pyodide.
+The project provides a headless TypeScript API and a static demo for analyzing
+local NWB recordings.
+
+- [Browser demo and development setup](browser/README.md)
+- [Install IPFX Browser](browser/docs/installation.md)
+- [TypeScript quickstart](browser/docs/quickstart.md)
+- [Public API reference](browser/docs/api.md)
+
+## Upstream Python IPFX
 
 IPFX is a Python package for computing intrinsic cell features from electrophysiology data. With this package you can:
 

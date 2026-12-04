@@ -1,4 +1,4 @@
-/** Match the SanPy-Web repair for identity-calibrated current commands labeled A. */
+/** Recognize legacy current commands stored in pA but labeled as amperes. */
 export function isUnscaledPicoampCommand(samples: Float64Array, conversion: number | undefined, offset: number) {
   if (conversion !== 1 || offset !== 0) return false
   let peak = 0

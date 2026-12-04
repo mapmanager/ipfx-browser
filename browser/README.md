@@ -1,18 +1,19 @@
 # IPFX in the browser
 
-A standalone Vue/Vite demo and a reusable TypeScript client for current-clamp
-analysis with Allen IPFX. Each analysis session runs Python in one dedicated
+IPFX Browser is a headless TypeScript library for Allen Institute IPFX
+current-clamp analysis. A Vue/Vite static demo shows how to use the library
+with local NWB recordings. Each analysis session runs Python in one dedicated
 Pyodide worker and initializes it on the first request. The demo reads local
 NWB files in the browser. Recording data stays in the page and worker, while
 Pyodide and its scientific dependencies are downloaded from the versioned
 Pyodide CDN. The analysis wheel is served with the site.
 
-## Run on macOS
+## Run the demo
 
 Use Node.js 22.13 or newer and Python 3.11 or newer. Build the local Signal Viewer dependency as described below before first setup.
 
 ```zsh
-cd /Users/cudmore/Sites/ipfx/browser
+cd /path/to/ipfx-browser/browser
 npm ci
 npm run check
 npm test
@@ -30,8 +31,8 @@ The demo supports one-dimensional current-clamp series under NWB
 `/acquisition` and stimulus series under `/stimulus/presentation`, paired by
 unique `sweep_number`. It applies stored conversion and offset before
 converting to mV or pA. Stimulus data explicitly labeled pA or nA is also accepted.
-For ampere-labeled current commands, the loader uses the same narrow
-mislabeled-pA rule as SanPy-Web: explicit identity conversion, zero offset,
+For ampere-labeled current commands, the loader recognizes a narrow
+mislabeled-pA case with explicit identity conversion, zero offset,
 and a finite raw peak of 1–10,000. Paired series must share a clock. Files without paired
 current can still be analyzed for voltage spikes. The loader reads the local
 file into memory. Modern intracellular-recordings table pairing and remote
@@ -50,26 +51,29 @@ before or after the stimulus is preselected.
 The demo plots regularly sampled voltage and current with MapManager Signal
 Viewer. It uses the existing voltage plot for irregular timestamps. The viewer
 is currently a local package dependency. Use the checkout layout below and
-build the viewer before installing or building the demo:
+build the viewer before installing or building the demo. The demo lockfile
+resolves the viewer at `../../cs_project/mapmanager-web-components` relative
+to the `browser/` directory. In this example, `ipfx-browser/` and
+`cs_project/` share a parent directory:
 
 ```zsh
-cd /Users/cudmore/Sites/cs_project/mapmanager-web-components
+cd /path/to/cs_project/mapmanager-web-components
 npm ci
 npm run build:lib -w @mapmanager/signal-viewer
-cd /Users/cudmore/Sites/ipfx/browser
+cd /path/to/ipfx-browser/browser
 npm ci
 ```
 
 ## Use IPFX Browser from another application
 
 - [Install the TypeScript package and matching wheel](docs/installation.md)
-- [Detect spikes over a whole response from a caller such as SanPy](docs/quickstart.md)
+- [Detect spikes over a whole response in your application](docs/quickstart.md)
 - [Public API, settings, and batch results](docs/api.md)
 
 ## Verify and deploy
 
 ```zsh
-cd /Users/cudmore/Sites/ipfx/browser
+cd /path/to/ipfx-browser/browser
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install numpy pandas scipy h5py
@@ -91,5 +95,5 @@ To include the real-recording batch parity check, activate the test Python
 environment and run:
 
 ```zsh
-IPFX_REAL_NWB="/Users/cudmore/data/nwb/dandiset_downloads/001261/sub-CG562/sub-CG562_ses-Recordings-from-animal-CG562-on-01-Aug-2023_obj-1gadmzr_icephys.nwb" npm run test:browser
+IPFX_REAL_NWB="/path/to/dandiset-001261/sub-CG562/sub-CG562_ses-Recordings-from-animal-CG562-on-01-Aug-2023_obj-1gadmzr_icephys.nwb" npm run test:browser
 ```
