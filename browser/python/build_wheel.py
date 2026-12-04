@@ -8,7 +8,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = json.loads((ROOT / "browser/analysis-wheel.json").read_text())["version"]
+VERSION = json.loads((ROOT / "browser/packages/ipfx-browser/analysis-wheel.json").read_text())["version"]
 MODULES = """
 __init__ error epochs feature_extractor qc_features qc_feature_evaluator
 spike_detector spike_features spike_train_features subthresh_features

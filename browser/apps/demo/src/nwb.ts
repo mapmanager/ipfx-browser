@@ -1,3 +1,4 @@
+import { isUnscaledPicoampCommand } from './current-units.ts'
 import type { Sweep } from 'ipfx-browser'
 import { Dataset, File as HdfFile, Group, ready } from 'h5wasm'
 
@@ -66,7 +67,10 @@ function readSeries(series: Series, unit: 'volts' | 'amperes') {
   const samples = vector(data, series.name)
   const conversion = attrNumber(data, 'conversion') ?? 1
   const offset = attrNumber(data, 'offset') ?? 0
-  for (let k = 0; k < samples.length; k++) samples[k] = (samples[k] * conversion + offset) * scale
+  // CG209 stores pA samples under an amperes label with identity calibration.
+  const outputScale = unit === 'amperes' && scale === 1e12 &&
+    isUnscaledPicoampCommand(samples, attrNumber(data, 'conversion'), offset) ? 1 : scale
+  for (let k = 0; k < samples.length; k++) samples[k] = (samples[k] * conversion + offset) * outputScale
 
   const timestamps = group.get('timestamps')
   if (timestamps instanceof Dataset) {

@@ -43,9 +43,15 @@ export interface AnalysisResult {
   }
 }
 
-export interface WorkerRequest {
+/** Startup stage, independent of sweep progress. */
+export type StartupStage = 'starting-python' | 'loading-packages' | 'checking-ipfx'
+
+export type AnalysisReadiness =
+  | { stage: 'idle' | StartupStage | 'ready' | 'disposed' }
+  | { stage: 'failed'; error: string }
+
+export interface WorkerAnalysisRequest {
   id: number
-  wheelUrl: string
   sweep: Sweep
   context: {
     hasCurrent: boolean
@@ -56,4 +62,10 @@ export interface WorkerRequest {
   }
 }
 
-export type WorkerResponse = { id: number; result: AnalysisResult } | { id: number; error: string }
+export type WorkerRequest = WorkerAnalysisRequest | { wheelUrl: string }
+
+export type WorkerResponse =
+  | { id: number; result: AnalysisResult }
+  | { id: number; error: string }
+  | { stage: StartupStage | 'ready' }
+  | { stage: 'failed'; error: string }

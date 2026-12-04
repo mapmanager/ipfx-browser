@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 BROWSER = Path(__file__).resolve().parents[1]
-VERSION = json.loads((BROWSER / "analysis-wheel.json").read_text())["version"]
+VERSION = json.loads((BROWSER / "packages/ipfx-browser/analysis-wheel.json").read_text())["version"]
 WHEEL = BROWSER / "apps/demo/public" / f"ipfx_analysis-{VERSION}-py3-none-any.whl"
 sys.path.insert(0, str(WHEEL))
 
