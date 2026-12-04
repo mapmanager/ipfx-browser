@@ -1,0 +1,80 @@
+name: Deploy IPFX Browser demo
+
+on:
+  push:
+    branches: [ipfx-browser]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ipfx-browser-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out IPFX Browser
+        uses: actions/checkout@v6
+        with:
+          path: ipfx-browser
+          lfs: false
+
+      - name: Check out pinned Signal Viewer source
+        uses: actions/checkout@v6
+        with:
+          repository: mapmanager/mapmanager-web-components
+          ref: aa3c35cfbb1f361ffe598658286a0f00e82bc645
+          path: cs_project/mapmanager-web-components
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            cs_project/mapmanager-web-components/package-lock.json
+            ipfx-browser/browser/package-lock.json
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Build Signal Viewer
+        working-directory: cs_project/mapmanager-web-components
+        run: |
+          npm ci
+          npm run build:lib -w @mapmanager/signal-viewer
+
+      - name: Check and build the browser demo
+        working-directory: ipfx-browser/browser
+        run: |
+          npm ci
+          npm run check
+          npm test
+          npm run build
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the demo and wheel
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ipfx-browser/browser/apps/demo/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

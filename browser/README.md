@@ -97,3 +97,12 @@ environment and run:
 ```zsh
 IPFX_REAL_NWB="/path/to/dandiset-001261/sub-CG562/sub-CG562_ses-Recordings-from-animal-CG562-on-01-Aug-2023_obj-1gadmzr_icephys.nwb" npm run test:browser
 ```
+
+### Deploy on GitHub Pages
+
+In the repository settings, choose **Pages → Build and deployment → Source →
+GitHub Actions**. The [demo workflow](../.github/workflows/browser-pages.yml)
+runs on pushes to `ipfx-browser` and can also be started from the Actions tab.
+It checks out a pinned Signal Viewer revision, runs the browser package
+checks, and deploys the Vite output and Python wheel together. To upgrade
+Signal Viewer, update the workflow's checkout revision and verify the build.
